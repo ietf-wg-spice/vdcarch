@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-15T05:02:14.399079+00:00",
+  "timestamp": "2026-12-15T18:33:35.569935+00:00",
   "repo": "ietf-wg-spice/vdcarch",
   "labels": [
     {
@@ -81,11 +81,13 @@
       "state": "OPEN",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "timcappalli"
+      ],
       "labels": [],
       "body": "from Michael Richardson:\n\n> I spent a few months bring a PoC digital wallet system online in 2023.\n> (I was the cat herder)\n> \n> This document uses the term \"mediator\" in a way that I do not recognize.\n> My experience is that wallets need an associated (public, cloud) didcom/w3c\n> mediator helper because they are not always online, don't stay at a fixed\n> address, and even if the previous two not true, often have too limited\n> battery to be able to defend against DoS attacks.\n> \n> Here is a old, but useful diagram of what I mean:\n>   https://github.com/Sirius-social/didcomm-mediator/blob/main/docs/Mediation.md\n> \n> I can't tell if this document is talking about the same thing, but it does\n> not seem so, as it seems to suggest that mediators would sometimes get access\n> to the private part of the credential itself.\n> \n> ---\n> \n> I am very interested in the mediator role (as I think of it) because I think\n> if done naively, it will lead to extreme centralization.\n> Either to <5 BigTech operators, or to a single nation supplied mediator subject to\n> surviellance and control. These are layer 8 and layer 9 considerations that we\n> have to take into account at other layers.\n> \n> The only time I can see a mediator not needed is when I present, in-person, my\n> legal-age-to-drink credential via BTLE/QRcode to the bouncer at the line to\n> enter the club.",
       "createdAt": "2026-09-23T21:49:21Z",
-      "updatedAt": "2026-09-23T21:49:21Z",
+      "updatedAt": "2026-12-15T16:01:53Z",
       "closedAt": null,
       "comments": []
     },
@@ -97,11 +99,13 @@
       "state": "OPEN",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "brentzundel"
+      ],
       "labels": [],
       "body": "from Denis review:\n\n> Section 7.5 is called: \"Non-linkability and data minimization\"\n> \n> Its first sentence is as follows:\n> \n>    The verifier MUST NOT be able to infer information about data or\n>    subjects not present in the presentation.\n> \n> This sentence is not understandable and should be rewritten. This section should distinguish between two properties:\n> \"unlinkability towards a single verifier\" and\n> \"unlinkability between different verifiers\".\n> One-time-use digital credentials, correctly configured and managed, are able to fulfil these two properties.\n> \n> In addition, it should be observed that this section is placed under a section 7 called \"Normative Requirements\" which is fine.\n> However, it should be indicated that, when the user accepts to disclose a subset of its attributes that allows the verifier to fully identify him,\n> this specific requirement does not apply.",
       "createdAt": "2026-09-23T21:53:12Z",
-      "updatedAt": "2026-09-23T21:53:12Z",
+      "updatedAt": "2026-12-15T15:52:05Z",
       "closedAt": null,
       "comments": []
     },
@@ -113,11 +117,13 @@
       "state": "OPEN",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "brentzundel"
+      ],
       "labels": [],
       "body": "from Denis review:\n\n> Section 7.2 is called: \"Selective Disclosure\". The text states:\n> \n>    A conformant implementation SHOULD identify a format for representing\n>    digital credentials that make it possible for the subject to select a\n>    subset of the data present in the credential for inclusion in a\n>    presentation proof.\n> \n> Editorial: It would be more adequate to speak about a \"subset of the attributes\" rather than a \"subset of the data\".",
       "createdAt": "2026-09-23T22:00:09Z",
-      "updatedAt": "2026-09-23T22:00:09Z",
+      "updatedAt": "2026-12-15T15:47:11Z",
       "closedAt": null,
       "comments": []
     },
@@ -126,15 +132,15 @@
       "id": "I_kwDOPxQiac8AAAABS2hL2g",
       "title": "Should the architecture call out trusted displays and TEEs?",
       "url": "https://github.com/ietf-wg-spice/vdcarch/issues/10",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "from Denis review:\n\n> Section 7.1 is called: \"Subject control\". The usual term is called \"User Control\". There is much more to say about \"Subject control\".\n> \n> There needs to be a protocol that has not been identified that should take place between the verifier and the User Interface managed by the digital credential manager.\n> Ideally, the TUI (Trusted User Interface) managed by the TEE (Trusted Execution Environment) and the TA in charge of the management of the digital credentials should be used.\n> \n> The scenario is as follows:\n> (1) The subject makes a call to a verifier/relying party.\n> (2) In its response, the verifier indicates a list of digital credential issuers and for each one, which types of attributes are requested, while in some case, it will indicate which values are requested.\n>       Unless the following information is already available using at some metadata endpoint , for each digital credential issuer, the issuing policy(ies) of the digital credential issuer,\n>       the credential format or even a profile of the digital credential shall also be indicated.\n> (3) The information is transmitted to the TA.\n> (4) The same information is then displayed to the subject using a TUI of the TA. In this way, the subject can be confident that, if it gives its approval,\n>       what it sees on the screen will be enforced by the TA.\n> This scenario mandates the transmission of machine processable data that will be displayed in the same fashion by all the digital credential managers.\n> Note that this protocol is not currently being standardized by any SDO.",
       "createdAt": "2026-09-23T22:03:07Z",
-      "updatedAt": "2026-09-23T22:17:17Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-15T15:45:50Z",
+      "closedAt": "2026-12-15T15:45:50Z",
       "comments": [
         {
           "author": "brentzundel",
@@ -142,6 +148,13 @@
           "body": "Also from Denis review:\n\n> Section 3.2 contains the following definition:\n> \n>    *  A credential store is a passive repository for securely storing\n>       credentials.  It supports the presentation mediator by providing\n>       access to stored credentials without performing active operations.\n> \n> A credential store is an internal component of a digital credential manager that stores digital credentials that are composed of several parts:\n> a set of attributes about a credential subject and private cryptographic information. This definition should be removed.\n\n> Section 5.4  is called: \"Credential Store\".\n> \n> 5.4.  Credential Store\n> \n>    The credential store is a passive repository where credentials are\n>    securely stored.  Its primary function is to provide the presentation\n>    mediator with access to the credentials it needs to generate\n>    presentation proofs.  By separating storage from active mediation,\n>    the architecture enhances modularity and allows credential stores to\n>    be managed independently from presentation logic.\n> \n> The credential store cannot be separated from the cryptographic engine used to create presentation proofs.\n> It is recalled that the goal of the charter mentions:\n> Privacy and security considerations related to the use of confidential computing, remote attestation, trusted execution environments (TEE),\n> and hardware security modules (HSM) on digital credentials will be developed in coordination with relevant IETF WGs (e.g., TEEP) and\n> incorporate feedback from experts on the mailing list.\n> The concept of \"credential store\" should be removed and replaced by the concept of TA (Trusted Application) running in a TEE (Trusted Execution Environment).",
           "createdAt": "2026-09-23T22:17:16Z",
           "updatedAt": "2026-09-23T22:17:16Z"
+        },
+        {
+          "author": "brentzundel",
+          "authorAssociation": "COLLABORATOR",
+          "body": "From IETF 127:\n\n> Brent asks about TEEs and trusted displays (issue #10). Not sure about trusted displays, but TEEs might be relevant in a few places.\nJohn was wondering th epurpose of calling each out. We might then might be dragged into difficult things like the quality of TEEs, which is a rats nest. (a RATS nest?)\nHenk observed that the rodent hive already exists. This is a real conundrum. Calling out roles being isolated and inhibited from collusion could be important. Without isolation, some of this stuff collapses, so calling this out is maybe not fair. TEEs aren't the only form of isolation used in practice. Going deeper is perhaps too specific.\nBrent says that some use cases might depend on TEE, but if that is too specific, we can work on that.\n\nThis feedback supports us generally keeping roles isolated, but we shouldn't call out specific technologies.\nClosing.",
+          "createdAt": "2026-12-15T15:45:50Z",
+          "updatedAt": "2026-12-15T15:45:50Z"
         }
       ]
     },
@@ -153,11 +166,13 @@
       "state": "OPEN",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "brentzundel"
+      ],
       "labels": [],
       "body": "The architecture is about more than just presentation\n\nfrom Denis review:\n\n> Section 6 is called: \"Presentation Flows\". It states:\n>    Credential presentation flows describe how information from\n>    credentials are transmitted from the mediator to the verifier.\n> The architecture is omitting to describe the flows that are necessary to before presenting a presentation proof, whereas it should to it.",
       "createdAt": "2026-09-23T22:05:09Z",
-      "updatedAt": "2026-09-23T22:05:09Z",
+      "updatedAt": "2026-12-15T16:01:12Z",
       "closedAt": null,
       "comments": []
     },
@@ -220,16 +235,24 @@
       "id": "I_kwDOPxQiac8AAAABS2vvow",
       "title": "consider merging 'credential manager' and 'presentation mediator'",
       "url": "https://github.com/ietf-wg-spice/vdcarch/issues/15",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "from Denis review:\n\n> The current abstract is:\n> \n>    Abstract\n> \n>    This document defines a reference architecture for direct\n>    presentation flows of digital credentials.  The architecture\n>    introduces the concept of a presentation mediator as the active\n>    component responsible for managing, presenting, and selectively\n>    disclosing credentials while preserving a set of security and privacy\n>    promises that will also be defined.\n> \n> The term \"presentation mediator\" which is present in the abstract, is defined in Clause 3.2 as:\n> \n>    *  A presentation mediator is an active software component that\n>       manages the presentation of credentials to the verifier on behalf\n>       of the credential subject.\n> \n> On page 9, the text states:\n> \n>    (...) the presentation mediator is responsible\n>    for orchestrating interactions with verifiers, performing\n>    cryptographic operations, and generating presentation proofs.\n> \n> This is only one part of a role that is necessary to support in the architecture. The same entity shall also be responsible for orchestrating interactions with issuers.\n> The next sentence adds to the confusion, since the mediator now interacts with issuers and a \"presenter\" interacts with verifiers.\n> \n>    The mediator is used by the subject to communicate with issuers and\n>    by the presenter to communicate with verifiers. \n> \n> Rather than using the term \"presentation mediator\", the term \"digital credential manager\" is proposed.\n> See a definition of this term in the comment numbered 5.\n> \n> All this text will need to be revised in depth. This means that the abstract should also be revised in depth.",
       "createdAt": "2026-09-23T22:29:22Z",
-      "updatedAt": "2026-09-23T22:29:22Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-15T15:40:47Z",
+      "closedAt": "2026-12-15T15:40:47Z",
+      "comments": [
+        {
+          "author": "brentzundel",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Discussed in editors call. Feedback during IETF 127 supports our decision to differentiate credential managers and presentation mediators. Closing.",
+          "createdAt": "2026-12-15T15:40:47Z",
+          "updatedAt": "2026-12-15T15:40:47Z"
+        }
+      ]
     },
     {
       "number": 16,
@@ -239,11 +262,13 @@
       "state": "OPEN",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "brentzundel"
+      ],
       "labels": [],
       "body": "- [ ] clearly introduce the three party model before extending it with additional (optional) roles.\n- [ ] explain how the other work in SPICE relates to the architecture\n- [ ] remove the requirements in section 7\n- [ ] either remove the discussion about endpoints, Figure 2, and the related text (Section 8), or introduce the other main flow or flows for non-web and non-interactive use cases.\n- [x] publish as draft-spice-vdcarch",
       "createdAt": "2026-09-23T22:30:34Z",
-      "updatedAt": "2026-10-06T14:13:15Z",
+      "updatedAt": "2026-12-15T15:52:26Z",
       "closedAt": null,
       "comments": []
     },
@@ -271,11 +296,13 @@
       "state": "OPEN",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "timcappalli"
+      ],
       "labels": [],
       "body": "from Rohan's review:\n\n> What kind of document is this: The document doesn't seem sure if it is a framework, an architecture, a requirements document, or the first part of a protocol document. The only normative statements are in a section on requirements (Section 7); they are very opinionated, pretty human-credential centric, and very web-centric. If it is an architecture, we need to ditch Section 7 and refactor Section 8. ",
       "createdAt": "2026-09-23T22:36:48Z",
-      "updatedAt": "2026-09-23T22:36:48Z",
+      "updatedAt": "2026-12-15T15:58:51Z",
       "closedAt": null,
       "comments": []
     },
@@ -284,31 +311,39 @@
       "id": "I_kwDOPxQiac8AAAABS21bLA",
       "title": "consider more, smaller diagrams",
       "url": "https://github.com/ietf-wg-spice/vdcarch/issues/19",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "from @martinthomson \n\nI know this is a difficult limitation, but RFCs have a somewhat hard column limit that can make super-large sequence diagrams impossible to render.  You've exceeded expectations here with a diagram that is probably more than 2x the width available.\n\nMy experience is that smaller sequence diagrams are easier to understand.  Breaking larger and more complex interactions down into units can be easier to digest and can help build a more accurate picture of interactions.  Many of these larger multi-party exchanges are composed of smaller, discrete interactions that can be more clearly explained in terms of two or three parties.  Consider that approach.",
       "createdAt": "2026-09-23T22:40:30Z",
-      "updatedAt": "2026-09-23T22:40:30Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-15T15:54:23Z",
+      "closedAt": "2026-12-15T15:54:23Z",
+      "comments": [
+        {
+          "author": "brentzundel",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Discussed in editors call, diagram is now small enough to see. Closing",
+          "createdAt": "2026-12-15T15:54:23Z",
+          "updatedAt": "2026-12-15T15:54:23Z"
+        }
+      ]
     },
     {
       "number": 20,
       "id": "I_kwDOPxQiac8AAAABS2171w",
       "title": "Not calling them wallets is a mistake",
       "url": "https://github.com/ietf-wg-spice/vdcarch/issues/20",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "from @martinthomson \n\n> I understand the reasoning, but that's what people call them.  Refusing to use common language is a pattern that does little more than signal something akin to intellectual elitism or disrespect for the way language has evolved.\n\n> (No hats for this, just a personal viewpoint I've long held, but avoided voicing because I wear a hat or two.)",
       "createdAt": "2026-09-23T22:41:33Z",
-      "updatedAt": "2026-09-29T14:29:22Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-15T15:38:55Z",
+      "closedAt": "2026-12-15T15:38:55Z",
       "comments": [
         {
           "author": "leifj",
@@ -330,6 +365,13 @@
           "body": "I agree that credential mediator is a more precise term, and usage of a more precise term might signify intellectual elitism, but in this case it also is necessary to clarify. Wallet has become so overloaded with meaning, because everyone uses it slightly differently, that a more precise term is needed here.",
           "createdAt": "2026-09-29T14:29:22Z",
           "updatedAt": "2026-09-29T14:29:22Z"
+        },
+        {
+          "author": "brentzundel",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Discussed in editors call. Feedback during IETF 127 supports our decision to call them credential managers and not wallets. Closing.",
+          "createdAt": "2026-12-15T15:38:55Z",
+          "updatedAt": "2026-12-15T15:38:55Z"
         }
       ]
     },
@@ -341,11 +383,13 @@
       "state": "OPEN",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "brentzundel"
+      ],
       "labels": [],
       "body": "from @leifj \n\n> The architecture should talk about proofs at least in order to capture:\n>\n> 1. device binding proofs\n> 2. zero knowledge proofs\n> 3. selective disclosure",
       "createdAt": "2026-09-23T22:44:01Z",
-      "updatedAt": "2026-09-23T22:44:01Z",
+      "updatedAt": "2026-12-15T15:58:17Z",
       "closedAt": null,
       "comments": []
     },
@@ -357,11 +401,13 @@
       "state": "OPEN",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "timcappalli"
+      ],
       "labels": [],
       "body": "Originally raised in https://github.com/leifj/vdcarch/issues/5\n\n- [x] Verifier\n- [x] Verifier service\n- [x] Issuer \n- [x] Issuer service\n- [x] Credential manager\n- [ ] Trust service\n- [ ] Trust framework\n- [ ] Holder\n- [ ] Holder binding\n- [ ] Authentic source\n- [ ] Credential to Biometric Binding (?)",
       "createdAt": "2026-09-23T22:47:02Z",
-      "updatedAt": "2026-09-23T22:47:02Z",
+      "updatedAt": "2026-12-15T15:56:54Z",
       "closedAt": null,
       "comments": []
     },
@@ -373,11 +419,31 @@
       "state": "OPEN",
       "author": "brentzundel",
       "authorAssociation": "COLLABORATOR",
-      "assignees": [],
+      "assignees": [
+        "brentzundel"
+      ],
       "labels": [],
       "body": "check over the references",
       "createdAt": "2026-09-29T14:21:55Z",
-      "updatedAt": "2026-09-29T14:21:55Z",
+      "updatedAt": "2026-12-15T15:54:51Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 29,
+      "id": "I_kwDOPxQiac8AAAABoxUZmQ",
+      "title": "Redefine what \"presentation mediator\" means",
+      "url": "https://github.com/ietf-wg-spice/vdcarch/issues/29",
+      "state": "OPEN",
+      "author": "timcappalli",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [
+        "timcappalli"
+      ],
+      "labels": [],
+      "body": "Some parts of the world have referred to this as a \"Mediation API\" in legislation. I actually think that makes sense assuming the mediator is always an active component, which also means we need a more clear definition of mediator and where it fits in the stack.\n\nThis also touches on #7 ",
+      "createdAt": "2026-12-15T16:02:25Z",
+      "updatedAt": "2026-12-15T16:02:25Z",
       "closedAt": null,
       "comments": []
     }
