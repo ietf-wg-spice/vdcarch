@@ -42,35 +42,10 @@ author:
      country: Germany
 
 informative:
-  DIDKEY:
-    title: The did:key Method v0.7
-    author:
-      -
-        ins: D. Longley
-        name: Dave Longley
-      -
-        ins: D. Zagidulin
-        name: Dmitri Zagidulin
-      -
-        ins: M. Sporny
-        name: Manu Sporny
-    target: https://w3c-ccg.github.io/did-key-spec/
-  TSL:
-    title: Token Status List
-    author:
-      -
-        ins: T. Looker
-        name: Tobias Looker
-      -
-        ins: P. Bastian
-        name: Paul Bastian
-      -
-        ins: C. Bohrmann
-        name: Christian Bohrmann
-    target: https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/
+  TSL: I-D.ietf-oauth-status-list
   SAML: OASIS.sstc-core
   OPENIDC:
-    title: OpenID Connect Core 1.0
+    title: OpenID Connect Core 1.0 incorporating errata set 2
     author:
       -
         ins: N. Sakimura
@@ -87,23 +62,25 @@ informative:
       -
         ins: C. Mortimore
         name: Chuck Mortimore
-    date: 2014
+    date: 2023-12-15
+    target: https://openid.net/specs/openid-connect-core-1_0.html
   PathToSSI:
     title: The Path to Self-Sovereign Identity
     author:
       -
         ins: C. Allen
         name: Christopher Allen
-    target: http://www.lifewithalacrity.com/2016/04/the-path-to-self-soverereign-identity.html
+    date: 2016-04-26
+    target: https://www.lifewithalacrity.com/article/the-path-to-self-soverereign-identity/
   ARF:
-    title: The European Digital identity Wallet architecture and Reference framework
+    title: Architecture and Reference Framework for the EU Digital Identity Wallet
     author:
       -
-        ins: COM
-        name: The European Commission
-    target: https://digital-strategy.ec.europa.eu/en/library/european-digital-identity-wallet-architecture-and-reference-framework
-
-normative:
+        org: European Commission
+    date: 2026-07
+    seriesinfo:
+      Version: 3.0.0
+    target: https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework/releases/tag/v3.0.0
   VCDM2:
     title: Verifiable Credentials Data Model v2.0
     author:
@@ -117,7 +94,7 @@ normative:
         ins: I. Herman
         name: Ivan Herman
       -
-        ins: C. Cohen
+        ins: G. Cohen
         name: Gabe Cohen
       -
         ins: M. B. Jones
@@ -172,15 +149,16 @@ normative:
         ins: M. Prorock
         name: Michael Prorock
       -
-        ins: C. Cohen
+        ins: G. Cohen
         name: Gabe Cohen
       -
         ins: M. B. Jones
         name: Michael B. Jones
     target: https://www.w3.org/TR/vc-jose-cose/
-  SDJWT: I-D.ietf-oauth-selective-disclosure-jwt
+  SDJWT: RFC9901
+  SDCWT: I-D.ietf-spice-sd-cwt
   OIDC4VP:
-    title: OpenID for Verifiable Presentations
+    title: OpenID for Verifiable Presentations 1.0
     author:
       -
         ins: O. Terbu
@@ -192,14 +170,15 @@ normative:
         ins: K. Yasuda
         name: Kristina Yasuda
       -
-        ins: A. Lemmon
-        name: Adam Lemmon
+        ins: D. Fett
+        name: Daniel Fett
       -
-        ins: T. Looker
-        name: Tobias Looker
-    target: https://openid.net/specs/openid-connect-4-verifiable-presentations-1_0-07.html#name-authors-addresses
+        ins: J. Heenan
+        name: Joseph Heenan
+    date: 2025-07-09
+    target: https://openid.net/specs/openid-4-verifiable-presentations-1_0.html
   OIDC4VCI:
-    title: OpenID for Verifiable Credential Issuance
+    title: OpenID for Verifiable Credential Issuance 1.0
     author:
       -
         ins: T. Lodderstedt
@@ -210,6 +189,10 @@ normative:
       -
         ins: T. Looker
         name: Tobias Looker
+      -
+        ins: P. Bastian
+        name: Paul Bastian
+    date: 2025-09-16
     target: https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html
 
 
@@ -235,18 +218,21 @@ systems. Whether verifying an individual's qualifications, attesting to an
 enterprise's compliance, or authorizing an IoT device, these credentials rely on
 secure, efficient, and privacy-preserving mechanisms for their use.
 
-Traditional federated identity systems often rely on intermediaries or
-delegation, which can compromise user privacy or introduce inefficiencies. This
-document presents an architecture for direct presentation flows, where
-credentials are presented directly to verifiers without unnecessary
-intermediaries, empowering the credential subject or their authorized
-representative to maintain control over the credential's use.
+Traditional federated identity systems, such as those based on {{SAML}} or
+{{OPENIDC}}, often rely on intermediaries or delegation, which can compromise
+user privacy or introduce inefficiencies. This document presents an architecture
+for direct presentation flows, where credentials are presented directly to
+verifiers without unnecessary intermediaries, empowering the credential subject
+or their authorized representative to maintain control over the credential's
+use. This emphasis on user control echoes principles articulated by the
+self-sovereign identity community {{PathToSSI}}.
 
 At the heart of this architecture is the presentation mediator, an active
 software component responsible for facilitating secure and privacy-aware
 interactions. This mediator works in tandem with passive credential stores,
 verifiers, and issuers, creating a scalable and interoperable system that can
-adapt to diverse regulatory and operational environments.
+adapt to diverse regulatory and operational environments, such as the European
+Digital Identity Wallet ecosystem {{ARF}}.
 
 # Use Cases
 
@@ -404,6 +390,10 @@ participation and approval of the credential holder.
 A verifier MUST be able to verify the identity of the issuer of the credential
 from a presentation proof.
 
+Issuers can be identified in many ways. One example is a controlled identifier
+{{CID}}, such as a decentralized identifier {{DID}}, whose associated document
+lists the verification methods the issuer uses to sign credentials.
+
 ### Mediator Binding
 
 The verifier MUST be able to verify that the mediator sending the presentation
@@ -417,7 +407,9 @@ agent for the holder.
 
 A conformant implementation SHOULD identify a format for representing digital
 credentials that make it possible for the holder to select a subset of the
-claims in the credential for inclusion in a presentation proof.
+claims in the credential for inclusion in a presentation proof. Selective
+Disclosure for JSON Web Tokens {{SDJWT}} and Selective Disclosure CBOR Web
+Tokens {{SDCWT}} are examples of such formats.
 
 Note: there are situations where selective disclosure isn't applicable, for
 instance when the holder is legally compelled to present a credential.
@@ -439,6 +431,10 @@ A conformant implementation SHOULD provide a way for an issuer to revoke an
 issued digital credential in such a way that subsequent attempts by a verifier
 to verify the authenticity of proofs based on that credential fail.
 
+Examples of mechanisms an issuer can use to publish the revocation status of
+credentials include the Token Status List {{TSL}} and the Bitstring Status List
+{{BSL}}.
+
 ## Relationships
 
 TBD - more (and better?) relationships
@@ -450,6 +446,10 @@ associated with a subject. The credential MAY contain claims that uniquely
 identify a single subject. A verifiable digital credential is typically
 cryptographically bound both to the issuer and to the mediator to which it is
 issued.
+
+Examples of formats for verifiable digital credentials include the Verifiable
+Credentials Data Model {{VCDM2}} secured using {{VCJOSE}}, {{SDJWT}}, and
+{{SDCWT}}.
 
 A presentation proof can be:
 1. Based on data present in a single credential.
@@ -532,7 +532,7 @@ and assisted presentations.
  |Holder|            |Mediator|            |Issuer|      |Verifier|
  +------+            +--------+            +------+      +--------+
 ~~~
-{: #fig-basic-flow title="Basic Verifiable Cigital Credential Flow"}
+{: #fig-basic-flow title="Basic Verifiable Digital Credential Flow"}
 
 The mediator (acting on behalf of the subject) requests a credential from the
 issuer. The way this flow is initiated is implementation dependent and in some
@@ -617,6 +617,19 @@ the thinking around trust and identity in general and this topic in particular.
 
 # Document History
 {: numbered="false"}
+
+-03
+
+* Updated references to current versions:
+   - SD-JWT -> RFC 9901
+   - Token Status List -> current Internet-Draft
+   - OID4VP and OID4VCI -> 1.0 final specifications
+   - OpenID Connect Core -> errata set 2
+   - ARF -> version 3.0.0
+   - Fixed author names and target URLs
+* Added in-text citations for all references
+* Moved all references to informative
+* Added SD-CWT reference
 
 -02
 
