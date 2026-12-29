@@ -480,12 +480,12 @@ TBD
 
 # General Flows
 
-Credential presentation flows describe how information from credentials are
-transmitted from the mediator to the verifier. This architecture focuses on
-direct presentation flows, but it also accommodates variations such as delegated
-and assisted presentations.
+Credential flows describe how credentials are issued to the mediator and how
+information from those credentials is then presented to verifiers. This
+architecture focuses on direct presentation, but it also accommodates
+variations such as delegated and assisted presentations.
 
-## Direct Presentation Flow
+## Basic Credential Flow
 ~~~ aasvg
 
  +------+            +--------+            +------+      +--------+
