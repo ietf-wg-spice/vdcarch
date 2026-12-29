@@ -461,6 +461,27 @@ driving lessons. This is a binary attribute which is the result of a computation
 involving knowledge of both the biological age of the subject as well as legal
 restrictions that apply to the jurisdiction where the verifier is operating.
 
+Depending on the credential format and the cryptography used, a presentation
+proof can demonstrate different things to a verifier:
+
+Selective disclosure:
+: The proof reveals only the claims the holder chose to disclose, while still
+allowing the verifier to check that those claims were signed by the issuer
+(see {{selective-disclosure}}).
+
+Device binding:
+: The proof demonstrates possession of a private key to which the credential
+is bound, typically a key held in secure hardware on the device running the
+mediator. Device binding is one way to provide mediator binding (see
+{{mediator-binding}}).
+
+Zero-knowledge proofs:
+: The proof demonstrates a statement about one or more claims without
+revealing the claims themselves, for example that the subject is over 18
+without revealing a date of birth. Zero-knowledge proofs can also hide values
+that would otherwise make presentations linkable, such as the issuer's
+signature, which helps provide unlinkability.
+
 ### Subject and Holder
 
 The credential subject is the entity that the credential describes, such as an
