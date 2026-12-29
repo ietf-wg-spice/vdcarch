@@ -425,13 +425,25 @@ Exactly when selective disclosure is available as an option and what aspects of
 the credential are meaningful to select is an implementation issue and out of
 scope.
 
-### Non-linkability and data minimization
+### Unlinkability and Data Minimization
 
-The verifier MUST NOT be able to infer information about data or subjects not
-present in the presentation. This includes any association between the mediator
-or subject and other issuers and verifiers not associated with the presentation.
-In particular, colluding verifiers MUST NOT be able to infer data not present in
-presentation proofs.
+A verifier MUST NOT be able to learn anything from a presentation proof beyond
+the disclosed claims, the identity of the issuer, and the validity of the
+proof.
+
+Unlinkability towards a single verifier:
+: A verifier SHOULD NOT be able to determine, from the presentation proofs
+alone, that two presentations it received were derived from the same
+credential or produced by the same mediator.
+
+Unlinkability between verifiers:
+: Verifiers that share the presentation proofs they receive SHOULD NOT be able
+to determine, from those proofs alone, that the proofs were derived from the
+same credential or produced by the same mediator.
+
+Note: These properties do not apply when the disclosed claims themselves
+identify the subject or link presentations, for example when the holder chooses
+to disclose a name or a unique identifier.
 
 ### Revocation
 
