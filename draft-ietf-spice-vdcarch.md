@@ -238,9 +238,9 @@ secure, efficient, and privacy-preserving mechanisms for their use.
 Traditional federated identity systems often rely on intermediaries or
 delegation, which can compromise user privacy or introduce inefficiencies. This
 document presents an architecture for direct presentation flows, where
-credentials are presented directly to verifiers without unnecessary
-intermediaries, empowering the credential subject or their authorized
-representative to maintain control over the credential's use.
+credentials are issued to holders before being presented directly to verifiers
+without unnecessary intermediaries, empowering the holder to maintain control
+over the credential's use.
 
 At the heart of this architecture is the presentation mediator, an active
 software component responsible for facilitating secure and privacy-aware
@@ -267,7 +267,9 @@ Credential Subject:
 or object.
 
 Holder:
-: TBD
+: The actor that receives a credential from an issuer and delivers a
+presentation to a verifier. While often the credential subject, the holder
+could also be a party authorized to present claims about the subject.
 
 Issuance:
 : The process of cryptographically signing a Verifiable Digital Credential,
@@ -318,11 +320,6 @@ Presentation Protocol:
 : An application-layer protocol used between a Verifier and a Credential Manager
 to request claims from one or more Verifiable Digital Credentials.
 
-Holder:
-: The actor that receives a credential from an issuer and delivers a
-presentation to a verifier. While often the credential subject, the holder
-could also be a party authorized to present claims about the subject.
-
 Verifiable Digital Credential (VDC):
 : A cryptographically verifiable, tamper-evident assertion of claims about a
 subject, signed by an Issuer. VDCs are issued to a Holder, stored in a
@@ -338,6 +335,39 @@ Verifier Service:
 validate a Verifiable Digital Credential.
 
 # Architecture
+
+## The Issuer-Holder-Verifier Model
+
+This architecture builds on the issuer-holder-verifier model introduced in
+the Verifiable Credentials Data Model {{VCDM2}} and shown in
+{{fig-three-party}}.
+
+~~~ aasvg
++--------+  issue credential  +--------+  present proof  +----------+
+| Issuer +------------------->| Holder +---------------->| Verifier |
++--------+                    +--------+                 +----------+
+~~~
+{: #fig-three-party title="The Issuer-Holder-Verifier Model"}
+
+Issuer:
+: Creates a credential containing claims about a subject, signs it, and
+delivers it to the holder.
+
+Holder:
+: Receives credentials from issuers, keeps them, and decides which claims to
+present to which verifiers.
+
+Verifier:
+: Receives a presentation from the holder and checks that it was derived from
+a credential signed by the issuer.
+
+The issuer does not need to take part when the holder presents a credential:
+the verifier relies on the issuer's signature rather than on a request to the
+issuer.
+
+Though conceptually helpful as an overview, the issuer-holder-verifier model
+needs to be extended with additional roles and definitions in order to have the
+detail needed for a useful architecture.
 
 ## Actor Descriptions
 
