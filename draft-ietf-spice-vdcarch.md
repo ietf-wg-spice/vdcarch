@@ -416,7 +416,7 @@ agent for the holder.
 ### Selective Disclosure
 
 A conformant implementation SHOULD identify a format for representing digital
-credentials that make it possible for the holder to select a subset of the
+credentials that makes it possible for the holder to select a subset of the
 claims in the credential for inclusion in a presentation proof.
 
 Note: there are situations where selective disclosure isn't applicable, for
@@ -457,7 +457,7 @@ A presentation proof can be:
 1. Based on the result of computations made on a set of credentials.
 
 One example is a presentation proof that a subject is legally permitted to take
-driving lessons. This is a binary attribute which is the result of a computation
+driving lessons. This is a binary value which is the result of a computation
 involving knowledge of both the biological age of the subject as well as legal
 restrictions that apply to the jurisdiction where the verifier is operating.
 
